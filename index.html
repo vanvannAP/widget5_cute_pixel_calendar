@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Fruit Calendar · Cute Pixel</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="widget">
+    <img src="src/fruity_marco.webp" alt="Calendar frame" id="marco" draggable="false">
+    <br><br><br><br><br>
+
+    <div id="contenido">
+      <!-- Cabecera: mes y año con botones -->
+      <div id="cabecera">
+        <button id="btn-mes-anterior">◀</button>
+        <span id="mes-anyo"></span>
+        <button id="btn-mes-siguiente">▶</button>
+      </div>
+
+      <!-- Días de la semana -->
+      <div id="dias-semana">
+        <span>MON</span>
+        <span>TUE</span>
+        <span>WED</span>
+        <span>THU</span>
+        <span>FRI</span>
+        <span>SAT</span>
+        <span>SUN</span>
+      </div>
+
+      <!-- Cuadrícula de días -->
+      <div id="grid-dias"></div>
+
+      <!-- Fruta del día (debajo del calendario) -->
+      <div id="fruta-dia">🍎 Today's fruit</div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: transparent;
+  font-family: 'Jersey 10', sans-serif;
+}
+
+#widget {
+  position: relative;
+  width: 100%;
+  max-width: 700px;   /* más ancho que alto por la forma rectangular */
+  margin: 0 auto;
+  container-type: inline-size;
+  aspect-ratio: 3 / 2; /* fuerza la forma rectangular */
+}
+
+#marco {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+}
+
+#contenido {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 8% 6%;
+  pointer-events: none;
+  gap: 0.8cqw;
+}
+
+/* Cabecera */
+#cabecera {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2cqw;
+  width: 100%;
+  pointer-events: auto;
+}
+
+#cabecera button {
+  font-family: 'Jersey 10', sans-serif;
+  font-size: 3cqw;
+  background: rgba(255, 248, 240, 0.7);
+  border: 2px solid #C9A88C;
+  border-radius: 30px;
+  padding: 0.2cqw 1cqw;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 3px 0 #C9A88C;
+  color: #5D4037;
+  line-height: 1;
+}
+
+#cabecera button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #C9A88C;
+}
+
+#cabecera button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #C9A88C;
+}
+
+#mes-anyo {
+  font-family: 'Jersey 10', sans-serif;
+  font-size: 4.5cqw;
+  color: #5D4037;
+  text-shadow: 0.04em 0.04em 0.1em white;
+  min-width: 20cqw;
+  text-align: center;
+}
+
+/* Días de la semana */
+#dias-semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  width: 100%;
+  gap: 0.3cqw;
+  pointer-events: none;
+  margin-top: 0.5cqw;
+}
+
+#dias-semana span {
+  font-family: 'Jersey 10', sans-serif;
+  font-size: 2.5cqw;
+  color: #A67B6B;
+  text-align: center;
+  text-shadow: 0.04em 0.04em 0.1em white;
+}
+
+/* Grid de días */
+#grid-dias {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  width: 100%;
+  gap: 0.3cqw;
+  pointer-events: auto;
+}
+
+.dia {
+  font-family: 'Jersey 10', sans-serif;
+  font-size: 2.8cqw;
+  text-align: center;
+  padding: 0.3cqw 0;
+  border-radius: 8px;
+  background: rgba(255, 248, 240, 0.4);
+  backdrop-filter: blur(2px);
+  color: #5D4037;
+  transition: all 0.2s;
+  cursor: default;
+}
+
+.dia.actual {
+  background: #FFD1DC;
+  color: #4A3528;
+  box-shadow: 0 0 0 2px #FF9EBB;
+  transform: scale(1.05);
+}
+
+.dia.otro-mes {
+  color: #C9B0A0;
+  opacity: 0.5;
+}
+
+/* Fruta del día */
+#fruta-dia {
+  font-family: 'Jersey 10', sans-serif;
+  font-size: 3cqw;
+  color: #A67B6B;
+  text-shadow: 0.04em 0.04em 0.1em white;
+  text-align: center;
+  margin-top: 0.5cqw;
+  pointer-events: none;
+  background: rgba(255, 248, 240, 0.3);
+  padding: 0.2cqw 2cqw;
+  border-radius: 30px;
+  backdrop-filter: blur(2px);
+}
+
+/* Ajustes para pantallas pequeñas */
+@container (max-width: 450px) {
+  #mes-anyo { font-size: 3.8cqw; }
+  #cabecera button { font-size: 2.8cqw; }
+  #dias-semana span { font-size: 2.2cqw; }
+  .dia { font-size: 2.4cqw; padding: 0.2cqw 0; }
+  #fruta-dia { font-size: 2.8cqw; }
+}
